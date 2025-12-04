@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goodwill Pharmacy - Your Trusted Health Partner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background-color: #0a5c8c;
+            padding: 15px 0;
+            color: white;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            color: #ffdd00;
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        .pharmacy-name {
+            font-size: 1.2rem;
+            margin-left: 15px;
+            padding-left: 15px;
+            border-left: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border-radius: 30px;
+            overflow: hidden;
+            padding: 5px 15px;
+        }
+
+        .search-container input {
+            border: none;
+            padding: 10px;
+            width: 300px;
+            font-size: 1rem;
+        }
+
+        .search-container input:focus {
+            outline: none;
+        }
+
+        .search-container button {
+            background: none;
+            border: none;
+            color: #0a5c8c;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #0d76b8;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: white;
+            padding: 18px 25px;
+            display: block;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #0a5c8c;
+        }
+
+        .contact-info {
+            color: white;
+            font-weight: 500;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(10, 92, 140, 0.9), rgba(10, 92, 140, 0.85)), url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #ffdd00;
+            color: #0a5c8c;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            background-color: #ffcc00;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #0a5c8c;
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: #ffdd00;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-title {
+            color: #0a5c8c;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ffdd00;
+            font-size: 1.5rem;
+        }
+
+        /* Lists Styling */
+        .list-container {
+            margin: 20px 0;
+        }
+
+        ul.custom-list, ol.custom-list {
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        ul.custom-list li, ol.custom-list li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+
+        ul.custom-list li:before {
+            content: "•";
+            color: #0a5c8c;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        ol.custom-list {
+            counter-reset: item;
+        }
+
+        ol.custom-list li {
+            counter-increment: item;
+        }
+
+        ol.custom-list li:before {
+            content: counter(item) ".";
+            color: #0a5c8c;
+            font-weight: bold;
+            display: inline-block;
+            width: 2em;
+            margin-left: -2.5em;
+        }
+
+        .list-highlight {
+            background-color: #e6f2ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #0a5c8c;
+        }
+
+        /* Table Styling */
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        table th {
+            background-color: #0a5c8c;
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            text-align: left;
+        }
+
+        table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        table tr:hover {
+            background-color: #e6f2ff;
+        }
+
+        .price {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .stock-in {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .stock-out {
+            color: #c62828;
+            font-weight: 600;
+        }
+
+        /* News Section */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .news-img {
+            height: 200px;
+            background-color: #e6f2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a5c8c;
+            font-size: 3rem;
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #0a5c8c;
+        }
+
+        .news-date {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a3c5c;
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: #ffdd00;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: #ffdd00;
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: #ffdd00;
+            transform: translateX(5px);
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .contact-info i {
+            margin-right: 15px;
+            color: #ffdd00;
+            width: 20px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
+            }
+            
+            .search-container input {
+                width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-container {
+                margin-top: 15px;
+                width: 100%;
+            }
+            
+            .search-container input {
+                width: 100%;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-bottom: 15px;
+            }
+            
+            .nav-links a {
+                padding: 12px 15px;
+            }
+            
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .grid-container, .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Search -->
+    <header>
+        <div class="container header-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-prescription-bottle-alt"></i>
+                    Goodwill Pharmacy
+                </div>
+                <div class="pharmacy-name">AIGII Healthcare Network</div>
+            </div>
+            <div class="search-container">
+                <input type="text" placeholder="Search medications, products...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <ul class="nav-links">
+                <li><a class="active" href="#home">Home</a></li>
+                <li><a href="#news">News</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <div class="contact-info">
+                <i class="fas fa-phone-alt"></i> 24/7 Support: 1-800-PHARMACY
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Medical Products for Your Family</h1>
+            <p>Get Access to All Your Medical Products at a Minimal Cost with Expert Pharmaceutical Care</p>
+            <a href="#products" class="cta-button">Browse Our Products <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="content-section" id="news">
+        <div class="container">
+            <h2 class="section-title">Pharmacy News & Updates</h2>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-img">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">Flu Season Vaccination Drive</h3>
+                        <div class="news-date">December 1, 2025</div>
+                        <p>Our annual flu vaccination campaign is now active. Protect yourself and your family this winter.</p>
+                        <div class="list-container">
+                            <ul class="custom-list">
+                                <li>Walk-in vaccinations available</li>
+                                <li>Special rates for seniors</li>
+                                <li>Family vaccination packages</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">New Diabetes Medication Available</h3>
+                        <div class="news-date">November 28, 2025</div>
+                        <p>We now stock the latest FDA-approved diabetes medication with improved efficacy and fewer side effects.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">Extended Holiday Hours</h3>
+                        <div class="news-date">November 25, 2025</div>
+                        <p>During the holiday season, we're extending our hours to better serve our community's healthcare needs.</p>
+                        <div class="list-container">
+                            <ol class="custom-list">
+                                <li>Weekdays: 7 AM - 10 PM</li>
+                                <li>Saturdays: 8 AM - 8 PM</li>
+                                <li>Sundays: 9 AM - 6 PM</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section with Table -->
+    <section class="content-section" id="products">
+        <div class="container">
+            <h2 class="section-title">Our Pharmaceutical Products</h2>
+            
+            <div class="card">
+                <h3 class="card-title">Top Selling Medications</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Dosage</th>
+                                <th>Price</th>
+                                <th>Stock Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Lisinopril</td>
+                                <td>Blood Pressure</td>
+                                <td>10mg, 30 tablets</td>
+                                <td class="price">$15.99</td>
+                                <td class="stock-in">In Stock</td>
+                            </tr>
+                            <tr>
+                                <td>Atorvastatin</td>
+                                <td>Cholesterol</td>
+                                <td>20mg, 30 tablets</td>
+                                <td class="price">$22.50</td>
+                                <td class="stock-in">In Stock</td>
+                            </tr>
+                            <tr>
+                                <td>Metformin</td>
+                                <td>Diabetes</td>
+                                <td>500mg, 60 tablets</td>
+                                <td class="price">$12.75</td>
+                                <td class="stock-out">Low Stock</td>
+                            </tr>
+                            <tr>
+                                <td>Levothyroxine</td>
+                                <td>Thyroid</td>
+                                <td>50mcg, 30 tablets</td>
+                                <td class="price">$18.25</td>
+                                <td class="stock-in">In Stock</td>
+                            </tr>
+                            <tr>
+                                <td>Amoxicillin</td>
+                                <td>Antibiotic</td>
+                                <td>500mg, 21 capsules</td>
+                                <td class="price">$24.99</td>
+                                <td class="stock-in">In Stock</td>
+                            </tr>
+                            <tr>
+                                <td>Omeprazole</td>
+                                <td>Acid Reducer</td>
+                                <td>20mg, 30 capsules</td>
+                                <td class="price">$19.99</td>
+                                <td class="stock-out">Out of Stock</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid-container">
+                <div class="card">
+                    <h3 class="card-title">Health & Wellness Products</h3>
+                    <div class="list-container">
+                        <div class="list-highlight">
+                            <strong>Best Sellers This Month:</strong>
+                        </div>
+                        <ul class="custom-list">
+                            <li>Premium Multivitamins for Adults</li>
+                            <li>Vitamin C 1000mg with Zinc</li>
+                            <li>Omega-3 Fish Oil Supplements</li>
+                            <li>Probiotic Digestive Health</li>
+                            <li>Calcium + Vitamin D3</li>
+                            <li>Melatonin Sleep Aid</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">How to Order Prescriptions</h3>
+                    <div class="list-container">
+                        <ol class="custom-list">
+                            <li>Bring your prescription to our pharmacy</li>
+                            <li>Or email/fax prescription to our secure line</li>
+                            <li>Our pharmacists will verify and prepare</li>
+                            <li>Receive notification when ready for pickup</li>
+                            <li>Optional home delivery available</li>
+                        </ol>
+                    </div>
+                    <div class="list-container">
+                        <ul class="custom-list">
+                            <li><strong>Note:</strong> Controlled substances require in-person pickup</li>
+                            <li><strong>Tip:</strong> Set up automatic refills for convenience</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="content-section" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Pharmacy Services</h2>
+            <div class="grid-container">
+                <div class="card">
+                    <h3 class="card-title">Medication Management</h3>
+                    <p>Our comprehensive medication management services ensure you get the most from your prescriptions while minimizing risks.</p>
+                    <div class="list-container">
+                        <ul class="custom-list">
+                            <li>Medication therapy management</li>
+                            <li>Comprehensive drug reviews</li>
+                            <li>Side effect monitoring</li>
+                            <li>Drug interaction checks</li>
+                            <li>Personalized medication schedules</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">Health Screenings</h3>
+                    <p>We offer various health screenings to help you monitor your health and detect potential issues early.</p>
+                    <div class="list-container">
+                        <ol class="custom-list">
+                            <li>Blood pressure monitoring</li>
+                            <li>Cholesterol testing</li>
+                            <li>Blood glucose testing</li>
+                            <li>BMI calculation</li>
+                            <li>Medication adherence counseling</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">Immunization Services</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Vaccine</th>
+                                    <th>Recommended For</th>
+                                    <th>Price</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Influenza (Flu)</td>
+                                    <td>Adults & Children (6mo+)</td>
+                                    <td class="price">$25.99</td>
+                                </tr>
+                                <tr>
+                                    <td>COVID-19 Booster</td>
+                                    <td>Adults & Teens</td>
+                                    <td class="price">Free*</td>
+                                </tr>
+                                <tr>
+                                    <td>Shingles</td>
+                                    <td>Adults 50+</td>
+                                    <td class="price">$185.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Pneumonia</td>
+                                    <td>Seniors 65+</td>
+                                    <td class="price">$135.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Tdap (Tetanus)</td>
+                                    <td>All Adults (every 10 yrs)</td>
+                                    <td class="price">$45.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p><small>*Most insurance plans cover COVID-19 vaccines at no cost</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Goodwill Pharmacy</h3>
+                    <p>Part of the AIGII Healthcare Network, providing quality pharmaceutical care to our community since 1998. Your health is our priority.</p>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>123 Wellness Avenue, Health City, HC 12345</p>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#news">News</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <div class="contact-info">
+                        <i class="fas fa-phone-alt"></i>
+                        <p>(123) 456-7890</p>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@goodwillpharmacy.com</p>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-clock"></i>
+                        <p>Mon-Fri: 8AM-10PM<br>Sat: 9AM-8PM<br>Sun: 10AM-6PM</p>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Emergency Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Poison Control: 1-800-222-1222</a></li>
+                        <li><a href="#">Mental Health Crisis Line</a></li>
+                        <li><a href="#">Medication Disposal Info</a></li>
+                        <li><a href="#">Drug Recall Information</a></li>
+                        <li><a href="#">Insurance & Billing</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Goodwill Pharmacy - AIGII Healthcare Network. All rights reserved. | This site is for educational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script for smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Highlight active nav link based on scroll position
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Handle home link
+            if(scrollY < 100) {
+                document.querySelector('.nav-links a[href="#home"]').classList.add('active');
+            }
+        });
+        
+        // Search functionality
+        document.querySelector('.search-container button').addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-container input').value;
+            if(searchTerm.trim()) {
+                alert(`Searching for: "${searchTerm}" - This is a demo search function. In a real application, this would search the pharmacy database.`);
+            }
+        });
+        
+        // Allow Enter key to trigger search
+        document.querySelector('.search-container input').addEventListener('keypress', function(e) {
+            if(e.key === 'Enter') {
+                document.querySelector('.search-container button').click();
+            }
+        });
+    </script>
+
+    <div class="fidelity" style="height: 200px;" style="position: relative;">
+
+        <img src="./assets/photo_2025-12-03_12-46-56.jpg.jpg" alt="the low fidelity design" height="300px" width="200px"/>
+        <img src="/assets/photo_2025-12-03_12-46-59.jpg.jpg" alt="second fidelity" height="300px" width="200px"/>
+    </div>
+
+</body>
+</html>
